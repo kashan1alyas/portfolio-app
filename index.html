@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kashan Alyas — AI/ML Engineer</title>
 <meta name="description" content="Portfolio of Kashan Alyas, BS Artificial Intelligence student and AI/ML Engineer building ML, computer vision, and voice AI projects.">
-<meta name="theme-color" content="#070911">
+<meta name="theme-color" content="#0c1212">
 
 <!-- Open Graph / social preview -->
 <meta property="og:type" content="website">
@@ -21,699 +21,1918 @@
 <meta name="twitter:description" content="BS Artificial Intelligence student building ML, computer vision, and voice AI projects.">
 <meta name="twitter:image" content="og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237C5CFC'/%3E%3Cstop offset='100%25' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%23070911'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Arial, sans-serif' font-weight='800' fill='url(%23g)' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230c1212' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%237772ff'/%3E%3Ctext x='50' y='64' font-size='44' font-family='Arial, sans-serif' font-weight='800' fill='%23d4f06d' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#070911;
-    --panel:#10131C;
-    --panel-2:#0C0E17;
-    --line:#1E2230;
-    --text:#E8EAF0;
-    --text-soft:#8E96A8;
-    --violet:#7C5CFC;
-    --cyan:#22D3EE;
-    --green:#34D399;
-    --amber:#FBBF24;
+    --bg:#0c1212;
+    --surface:#111616;
+    --fg:#e8edec;
+    --white:#ffffff;
+    --hero-desc:#d6d6d6;
+    --muted:#a3a3a3;
+    --purple:#7772ff;
+    --lime:#d4f06d;
+    --pink:#ffa59c;
+    --gold:#eaba2b;
+    --line-soft:rgba(255,255,255,0.14);
+    --container-max:1600px;
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
   body{
     margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter', sans-serif;
-    line-height:1.6;
+    background-color:var(--bg);
+    color:var(--fg);
+    font-family:"Albert Sans", system-ui, -apple-system, sans-serif;
+    font-weight:400;
+    line-height:1.5;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  ::selection{background:var(--violet);color:#fff;}
+  ::selection{background:var(--purple); color:var(--white);}
   a{color:inherit; text-decoration:none;}
   a:focus-visible, button:focus-visible{
-    outline:2px solid var(--cyan);
-    outline-offset:3px;
-    border-radius:4px;
+    outline:2px solid var(--lime);
+    outline-offset:4px;
+    border-radius:8px;
   }
 
-  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
-
-  /* ambient background glow */
-  .glow{
+  /* Subtle full-page architectural grid matching Michael template */
+  .page-bg{
     position:fixed;
     inset:0;
-    z-index:-1;
-    background:
-      radial-gradient(600px 400px at 15% 10%, rgba(124,92,252,0.16), transparent 60%),
-      radial-gradient(600px 400px at 90% 20%, rgba(34,211,238,0.10), transparent 60%);
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size:76px 76px;
   }
 
-  /* ---------- Nav ---------- */
-  nav{
-    position:sticky; top:0; z-index:50;
-    backdrop-filter:blur(10px);
-    background:rgba(7,9,17,0.75);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-row{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 0;
-  }
-  .logo{
-    font-family:'Sora', sans-serif;
-    font-weight:700;
-    font-size:18px;
-    letter-spacing:0.02em;
-  }
-  .logo span{
-    background:linear-gradient(90deg, var(--violet), var(--cyan));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-  .nav-links{display:flex; gap:28px; font-size:14px; color:var(--text-soft);}
-  .nav-links a:hover{color:var(--text);}
-  .nav-cta{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    padding:9px 16px;
-    border-radius:8px;
-    border:1px solid var(--line);
-    background:var(--panel);
-  }
-  .nav-cta:hover{border-color:var(--violet);}
-  @media (max-width:720px){ .nav-links{display:none;} }
+  main, header, footer{position:relative; z-index:1;}
 
-  /* ---------- Hero ---------- */
-  .hero{
-    padding:88px 0 60px;
-    display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    align-items:center;
-    gap:40px;
+  .container{
+    width:calc(100% - 120px);
+    max-width:var(--container-max);
+    margin-left:auto;
+    margin-right:auto;
   }
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    color:var(--cyan);
-    margin:0 0 16px;
-    display:flex; align-items:center; gap:8px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:8px; height:8px; border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 8px var(--green);
-  }
-  h1{
-    font-family:'Sora', sans-serif;
-    font-weight:800;
-    font-size:clamp(2.2rem, 5vw, 3.2rem);
-    line-height:1.1;
-    margin:0 0 16px;
-  }
-  .grad-text{
-    background:linear-gradient(90deg, var(--violet), var(--cyan));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-  .hero p.lede{
-    color:var(--text-soft);
-    font-size:1.05rem;
-    max-width:480px;
-    margin:0 0 30px;
-  }
-  .hero-actions{display:flex; gap:12px; flex-wrap:wrap;}
-  .btn{
-    font-family:'Inter', sans-serif;
-    font-weight:600;
-    font-size:14.5px;
-    padding:13px 22px;
-    border-radius:10px;
-    display:inline-block;
-    transition:transform .15s ease, opacity .15s ease;
-  }
-  .btn:hover{transform:translateY(-2px);}
-  .btn-primary{
-    background:linear-gradient(90deg, var(--violet), var(--cyan));
-    color:#050608;
-  }
-  .btn-ghost{
-    border:1px solid var(--line);
-    color:var(--text);
-  }
-  .btn-ghost:hover{border-color:var(--violet);}
 
-  /* profile photo */
-  .photo-wrap{
-    position:relative;
-    justify-self:center;
-    width:min(200px, 55vw);
-    aspect-ratio:1/1;
+  @media (max-width:1200px){
+    .container{width:calc(100% - 80px);}
   }
-  .photo-ring{
-    position:absolute; inset:-10px;
-    border-radius:50%;
-    background:conic-gradient(from 180deg, var(--violet), var(--cyan), var(--violet));
-    filter:blur(18px);
-    opacity:0.55;
-    animation:spin 10s linear infinite;
+
+  @media (max-width:768px){
+    .container{width:calc(100% - 40px);}
   }
-  @media (prefers-reduced-motion: reduce){ .photo-ring{animation:none;} }
-  @keyframes spin{to{transform:rotate(360deg);}}
-  .photo-frame{
-    position:relative;
-    width:100%; height:100%;
-    border-radius:50%;
+
+  .purple{color:var(--purple);}
+  .lime{color:var(--lime);}
+  .pink{color:var(--pink);}
+  .gold{color:var(--gold);}
+
+  /* ---------- Dual-track Vertical Swap Animation ---------- */
+  .swap-link{
+    display:inline-flex;
+    align-items:flex-start;
     overflow:hidden;
-    border:3px solid var(--panel-2);
+    height:1.35em;
+    line-height:1.35em;
+    vertical-align:bottom;
   }
-  .photo-frame img{
-    width:100%; height:100%; object-fit:cover; display:block;
+  .swap-link svg{
+    align-self:center;
   }
-
-  /* ---------- Section shell ---------- */
-  section{padding:64px 0; border-top:1px solid var(--line);}
-  .section-head{margin-bottom:32px;}
-  .section-tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    color:var(--violet);
-    text-transform:uppercase;
-    letter-spacing:0.1em;
-    margin:0 0 8px;
+  .swap-track{
+    display:flex;
+    flex-direction:column;
+    transition:transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  h2{
-    font-family:'Sora', sans-serif;
-    font-weight:700;
-    font-size:1.7rem;
-    margin:0;
-  }
-
-  /* ---------- About ---------- */
-  .about p{color:var(--text-soft); max-width:680px;}
-  .focus-list{
-    list-style:none; padding:0; margin:22px 0 0;
-    display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;
-    max-width:560px;
-  }
-  .focus-list li{
-    font-size:14px;
-    border:1px solid var(--line);
-    background:var(--panel);
-    padding:12px 14px;
-    border-radius:8px;
-    color:var(--text-soft);
-  }
-  .focus-list li::before{content:"◆ "; color:var(--cyan); font-size:11px;}
-
-  /* ---------- Stats ---------- */
-  #stats{
-    border-top:1px solid var(--line);
-    padding:40px 0;
-  }
-  .stats-grid{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:20px;
-  }
-  .stat{text-align:center;}
-  .stat-num{
-    font-family:'Sora', sans-serif;
-    font-weight:800;
-    font-size:2rem;
-    margin:0 0 6px;
-    background:linear-gradient(90deg, var(--violet), var(--cyan));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-  }
-  .stat-label{
-    font-size:12.5px;
-    color:var(--text-soft);
-    margin:0;
-    line-height:1.4;
-  }
-  @media (max-width:720px){
-    .stats-grid{grid-template-columns:repeat(2, 1fr);}
-  }
-
-  /* ---------- Skills ---------- */
-  .skill-groups{display:grid; gap:26px;}
-  .skill-group h3{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color:var(--text-soft);
-    margin:0 0 14px;
-    font-weight:500;
-  }
-  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
-  .chip{
-    font-size:13.5px;
-    padding:9px 16px;
-    border-radius:999px;
-    border:1px solid var(--line);
-    background:var(--panel);
-    color:var(--text);
-    transition:border-color .15s ease, transform .15s ease;
-  }
-  .chip:hover{border-color:var(--cyan); transform:translateY(-2px);}
-
-  /* ---------- Projects ---------- */
-  .project-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit, minmax(280px,1fr));}
-  .card{
-    position:relative;
-    border:1px solid var(--line);
-    background:var(--panel);
-    border-radius:14px;
-    padding:24px;
-    overflow:hidden;
-  }
-  .card::before{
-    content:"";
-    position:absolute; top:0; left:0; right:0; height:3px;
-    background:linear-gradient(90deg, var(--violet), var(--cyan));
-    opacity:0.8;
-  }
-  .card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;}
-  .card-title{font-family:'Sora', sans-serif; font-weight:600; font-size:1.1rem; margin:0;}
-  .status{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px;
-    padding:4px 10px;
-    border-radius:999px;
+  .swap-track span{
+    display:block;
+    height:1.35em;
+    line-height:1.35em;
     white-space:nowrap;
   }
-  .status.shipped{background:rgba(52,211,153,0.12); color:var(--green);}
-  .status.progress{background:rgba(251,191,36,0.12); color:var(--amber);}
-  .card p{color:var(--text-soft); font-size:14px; margin:0 0 14px;}
-  .feature-list{
-    list-style:none;
-    padding:0;
-    margin:0 0 16px;
-    display:grid;
-    gap:7px;
-  }
-  .feature-list li{
-    font-size:13px;
-    color:var(--text-soft);
-    padding-left:18px;
-    position:relative;
-  }
-  .feature-list li::before{
-    content:"→";
-    position:absolute; left:0; top:0;
-    color:var(--cyan);
-    font-size:12px;
-  }
-  .tag-row{display:flex; gap:8px; flex-wrap:wrap;}
-  .tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    color:var(--text-soft);
-    background:var(--panel-2);
-    border:1px solid var(--line);
-    padding:4px 9px;
-    border-radius:6px;
-  }
-  .edit-note{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    color:var(--amber);
-    margin-top:18px;
-    opacity:0.8;
+  .swap-track span:last-child{color:var(--lime);}
+  .swap-link:hover .swap-track,
+  .swap-link:focus-visible .swap-track{
+    transform:translateY(-50%);
   }
 
-  /* ---------- Education ---------- */
-  .edu-card{
-    border:1px solid var(--line);
-    background:var(--panel);
-    border-radius:14px;
-    padding:26px 28px;
-    max-width:680px;
+  /* ---------- Signature Lime Pill CTA ---------- */
+  .pill-cta{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    background:var(--lime);
+    color:var(--bg);
+    border:1.5px solid var(--lime);
+    border-radius:999px;
+    font-size:0.875rem;
+    font-weight:700;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    padding:1.1rem 1.85rem;
+    white-space:nowrap;
+    transition:
+      background-color 0.28s ease,
+      color 0.28s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .edu-top{
-    display:flex; justify-content:space-between; align-items:center;
-    gap:10px; margin-bottom:10px; flex-wrap:wrap;
+  .pill-cta:hover,
+  .pill-cta:focus-visible{
+    background:transparent;
+    color:var(--lime);
+    transform:rotate(-4deg);
   }
-  .edu-title{
-    font-family:'Sora', sans-serif;
-    font-weight:600;
-    font-size:1.1rem;
-    margin:0;
+  .pill-cta--lg{
+    font-size:0.95rem;
+    padding:1.35rem 3.1rem;
   }
-  .edu-card p{color:var(--text-soft); font-size:14px; margin:0;}
-
-  /* ---------- Contact ---------- */
-  .contact-card{
-    border:1px solid var(--line);
-    background:linear-gradient(160deg, rgba(124,92,252,0.10), rgba(34,211,238,0.05));
-    border-radius:16px;
-    padding:40px;
-    text-align:center;
-  }
-  .contact-card p{color:var(--text-soft); max-width:480px; margin:8px auto 26px;}
-  .contact-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
-  .icon-link{
-    display:flex; align-items:center; gap:9px;
-    font-size:14px; font-weight:500;
-    padding:11px 18px;
-    border-radius:10px;
-    border:1px solid var(--line);
-    background:var(--panel);
-  }
-  .icon-link:hover{border-color:var(--cyan);}
-  .icon-link svg{width:17px; height:17px;}
-
-  footer{
-    text-align:center;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    color:var(--text-soft);
-    padding:32px 0 50px;
+  .pill-cta--footer{
+    font-size:0.9rem;
+    letter-spacing:0.04em;
+    min-width:11.5rem;
+    padding:1.3rem 2.5rem;
   }
 
-  /* ---------- Floating WhatsApp button ---------- */
-  .whatsapp-float{
-    position:fixed;
-    bottom:24px;
-    right:24px;
-    z-index:60;
+  /* ---------- Hero & Static Top Bar ---------- */
+  .site-header{
+    min-height:min(100vh, 920px);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding-bottom:clamp(3rem, 6vh, 4.5rem);
+  }
+  .site-header__bar{
     display:flex;
     align-items:center;
-    gap:9px;
-    background:#25D366;
-    color:#08240F;
-    font-family:'Inter', sans-serif;
+    justify-content:space-between;
+    gap:1rem;
+    padding-top:1.5rem;
+    padding-bottom:1.5rem;
+  }
+  .site-header__brand{
+    font-size:1.6rem;
     font-weight:600;
-    font-size:14px;
-    padding:13px 18px;
-    border-radius:999px;
-    box-shadow:0 8px 24px rgba(37,211,102,0.35);
-    transition:transform .15s ease, box-shadow .15s ease;
+    letter-spacing:-0.02em;
+    color:var(--fg);
   }
-  .whatsapp-float:hover{
-    transform:translateY(-3px);
-    box-shadow:0 12px 28px rgba(37,211,102,0.45);
+  .site-header__nav{
+    display:flex;
+    align-items:center;
+    gap:2rem;
+    font-size:0.95rem;
+    font-weight:500;
+    color:var(--muted);
   }
-  .whatsapp-float svg{width:20px; height:20px; flex-shrink:0;}
-  .whatsapp-float .wa-text{white-space:nowrap;}
-  @media (max-width:520px){
-    .whatsapp-float{padding:13px; border-radius:50%;}
-    .whatsapp-float .wa-text{display:none;}
+  .site-header__nav a{
+    transition:color 0.2s ease;
+  }
+  .site-header__nav a:hover{color:var(--white);}
+
+  .site-header__hero{
+    flex:1;
+    display:grid;
+    grid-template-columns:minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items:center;
+    gap:clamp(2.5rem, 5vw, 4.5rem);
+    padding-top:clamp(1.5rem, 4vh, 3rem);
   }
 
-  @media (max-width:820px){
-    .hero{grid-template-columns:1fr; text-align:center;}
-    .hero p.lede{margin-left:auto; margin-right:auto;}
-    .hero-actions{justify-content:center;}
-    .photo-wrap{order:-1;}
-    .focus-list{grid-template-columns:1fr; margin-left:auto; margin-right:auto;}
+  .site-header__copy{
+    max-width:35rem;
+  }
+  .site-header__location{
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    font-size:0.95rem;
+    color:var(--muted);
+    margin:0 0 1.4rem;
+  }
+  .site-header__location svg{
+    width:16px;
+    height:16px;
+    flex-shrink:0;
+    color:var(--lime);
+  }
+  .site-header__title{
+    font-size:clamp(2.25rem, 5.4vw, 4.85rem);
+    font-weight:600;
+    line-height:1.05;
+    letter-spacing:-0.04em;
+    color:var(--white);
+    margin:0 0 1.45rem;
+  }
+  .site-header__desc{
+    font-size:1.125rem;
+    font-weight:400;
+    line-height:1.55;
+    color:var(--hero-desc);
+    max-width:29rem;
+    margin:0 0 2.1rem;
+  }
+
+  /* Circular Social Buttons with Vertical Icon Swap */
+  .social-row{
+    display:flex;
+    align-items:center;
+    gap:0.85rem;
+    flex-wrap:wrap;
+  }
+  .social-circle{
+    width:44px;
+    height:44px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.85);
+    display:inline-flex;
+    align-items:flex-start;
+    justify-content:center;
+    overflow:hidden;
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .social-circle__track{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    height:88px;
+    transition:transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .social-circle__slot{
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .social-circle__slot:last-child{color:var(--lime);}
+  .social-circle svg{width:17px; height:17px;}
+  .social-circle:hover,
+  .social-circle:focus-visible{
+    transform:scale(1.06);
+    border-color:var(--lime);
+  }
+  .social-circle:hover .social-circle__track,
+  .social-circle:focus-visible .social-circle__track{
+    transform:translateY(-44px);
+  }
+
+  /* Hero Browser Stage */
+  .site-header__stage{
+    position:relative;
+    width:100%;
+    max-width:29rem;
+    aspect-ratio:1039 / 1079;
+    justify-self:center;
+    margin-right:clamp(0rem, 3vw, 2.5rem);
+  }
+  .browser-frame{
+    position:absolute;
+    inset:0 6% 8% 0;
+    border:1.5px solid var(--white);
+    border-radius:36px;
+    background:rgba(12,18,18,0.65);
+    padding:1.2rem 1.35rem 1.35rem;
+    display:flex;
+    flex-direction:column;
+  }
+  .browser-frame__bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0.25rem 0.35rem 1rem;
+  }
+  .browser-dots{
+    display:flex;
+    gap:0.45rem;
+  }
+  .browser-dots span{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.85);
+    display:block;
+  }
+  .browser-controls{
+    display:flex;
+    gap:0.4rem;
+  }
+  .browser-controls span{
+    width:20px;
+    height:20px;
+    border-radius:6px;
+    border:1.5px solid rgba(255,255,255,0.85);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    line-height:1;
+    color:var(--white);
+  }
+  .browser-stage-canvas{
+    position:relative;
+    flex:1;
+    background:var(--purple);
+    border-radius:26px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:translate(6%, 8%);
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);
+  }
+  .stage-squiggle{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0.32;
+    pointer-events:none;
+  }
+  .stage-portrait{
+    position:relative;
+    z-index:2;
+    width:72%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid rgba(12,18,18,0.85);
+    box-shadow:0 14px 36px rgba(12,18,18,0.35);
+  }
+  .stage-portrait img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:scale(1.24);
+  }
+
+  /* Floating Hero Speech Tags & Spinning Star */
+  .stage-tag{
+    position:absolute;
+    z-index:4;
+    font-weight:700;
+    font-size:clamp(1.2rem, 2.2vw, 1.85rem);
+    letter-spacing:-0.03em;
+    color:var(--bg);
+    padding:0.65rem 1.25rem;
+    border-radius:16px;
+    box-shadow:0 10px 24px rgba(0,0,0,0.28);
+    user-select:none;
+  }
+  .stage-tag--pink{
+    background:var(--pink);
+    top:16%;
+    right:-2%;
+  }
+  .stage-tag--pink::after{
+    content:"";
+    position:absolute;
+    left:-7px;
+    top:50%;
+    transform:translateY(-50%);
+    border-top:7px solid transparent;
+    border-bottom:7px solid transparent;
+    border-right:8px solid var(--pink);
+  }
+  .stage-tag--lime{
+    background:var(--lime);
+    bottom:19%;
+    left:-6%;
+  }
+  .stage-tag--lime::after{
+    content:"";
+    position:absolute;
+    right:-7px;
+    top:50%;
+    transform:translateY(-50%);
+    border-top:7px solid transparent;
+    border-bottom:7px solid transparent;
+    border-left:8px solid var(--lime);
+  }
+  .stage-star{
+    position:absolute;
+    right:-2%;
+    bottom:0;
+    z-index:4;
+    width:clamp(84px, 10vw, 118px);
+    height:clamp(84px, 10vw, 118px);
+    animation:star-spin 12s linear infinite;
+  }
+  @keyframes star-spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .stage-star{animation:none;}
+  }
+
+  /* ---------- About Section ---------- */
+  .about{
+    padding:clamp(4.5rem, 9vw, 8rem) 0;
+  }
+  .about__grid{
+    display:grid;
+    grid-template-columns:auto minmax(0, 1fr);
+    gap:clamp(2rem, 6vw, 6rem);
+    align-items:start;
+  }
+  .section-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    font-size:1.15rem;
+    font-weight:500;
+    color:var(--white);
+    white-space:nowrap;
+  }
+  .section-eyebrow svg{width:22px; height:22px; flex-shrink:0;}
+
+  .about__content{
+    justify-self:end;
+    max-width:48rem;
+  }
+  .about__headline{
+    font-size:clamp(1.75rem, 3.1vw, 2.7rem);
+    font-weight:600;
+    line-height:1.34;
+    letter-spacing:-0.035em;
+    color:var(--white);
+    margin:0 0 1.4rem;
+  }
+  .inline-doodle{
+    display:inline-flex;
+    vertical-align:middle;
+    margin:0 0.25rem;
+    transform:translateY(-0.08em);
+  }
+  .about__sub{
+    font-size:1.05rem;
+    color:var(--muted);
+    line-height:1.65;
+    max-width:42rem;
+    margin:0 0 3rem;
+  }
+  .about__stats{
+    display:flex;
+    flex-wrap:wrap;
+    gap:clamp(2.25rem, 5.5vw, 5.25rem);
+    margin-bottom:2.8rem;
+  }
+  .about__stat-value{
+    font-size:clamp(3.1rem, 5.5vw, 5.1rem);
+    font-weight:600;
+    line-height:1;
+    letter-spacing:-0.04em;
+    color:var(--white);
+    margin:0 0 0.55rem;
+  }
+  .about__stat-label{
+    font-size:0.95rem;
+    color:var(--muted);
+    margin:0;
+  }
+
+  /* ---------- Selected Works (Sticky Left + Folder-Tabbed Browser Cards) ---------- */
+  .works{
+    padding-top:clamp(4.5rem, 9vw, 8rem);
+    padding-bottom:clamp(4.5rem, 9vw, 8rem);
+  }
+  .works__grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(2.5rem, 5vw, 4rem);
+    align-items:start;
+  }
+  .works__header{
+    width:100%;
+  }
+  .display-h2{
+    font-size:clamp(3rem, 5.6vw, 5.2rem);
+    font-weight:600;
+    line-height:0.96;
+    letter-spacing:-0.045em;
+    color:var(--white);
+    margin:0;
+  }
+  .works__years{
+    font-size:1.35rem;
+    font-weight:500;
+    color:var(--white);
+    margin:.85rem 0 1.35rem;
+  }
+  .focus-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.65rem;
+    max-width:none;
+  }
+  .focus-pill{
+    font-size:0.85rem;
+    color:var(--muted);
+    border:1px solid var(--line-soft);
+    background:rgba(255,255,255,0.02);
+    border-radius:999px;
+    padding:0.45rem 0.9rem;
+  }
+
+  .works__list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:28px;
+    max-width:none;
+    justify-self:stretch;
+    width:100%;
+    align-items:stretch;
+  }
+
+  /* Folder-tabbed browser card inspired by Michael works card */
+  .work-card{
+    position:relative;
+    min-width:0;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+  }
+  .work-folder-tab{
+    display:inline-flex;
+    align-items:center;
+    gap:0.45rem;
+    height:42px;
+    padding:0 1.4rem 0 1.25rem;
+    border:1.5px solid var(--white);
+    border-bottom:none;
+    border-top-left-radius:22px;
+    border-top-right-radius:22px;
+    background:var(--bg);
+    position:relative;
+    z-index:2;
+    margin-bottom:-1.5px;
+  }
+  .work-folder-tab::after{
+    content:"";
+    position:absolute;
+    right:-18px;
+    bottom:0;
+    width:18px;
+    height:18px;
+    border-bottom-left-radius:16px;
+    border-left:1.5px solid var(--white);
+    border-bottom:1.5px solid var(--white);
+    background:transparent;
+    pointer-events:none;
+  }
+  .work-folder-tab span{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:1.4px solid rgba(255,255,255,0.85);
+    display:block;
+  }
+  .work-frame{
+    border:1.5px solid var(--white);
+    border-radius:0 26px 26px 26px;
+    background:var(--surface);
+    overflow:hidden;
+    padding:.72rem;
+    transition:border-color 0.3s ease;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .work-card:hover .work-frame{border-color:var(--lime);}
+  .work-visual{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    height:clamp(150px,14vw,190px);
+    background:#0f1417;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .work-visual svg{
+    width:100%;
+    height:100%;
+    display:block;
+    transition:transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-card:hover .work-visual svg{
+    transform:scale(1.06);
+  }
+  .work-badge{
+    position:absolute;
+    top:1rem;
+    left:1rem;
+    background:var(--lime);
+    color:var(--bg);
+    font-size:0.85rem;
+    font-weight:700;
+    padding:0.42rem 0.95rem;
+    border-radius:999px;
+    letter-spacing:0.01em;
+  }
+  .work-badge--progress{
+    background:var(--gold);
+  }
+  .work-arrow{
+    position:absolute;
+    bottom:1rem;
+    right:1rem;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:var(--purple);
+    border:1.5px solid var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--white);
+    transition:transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-arrow svg{width:20px; height:20px;}
+  .work-card:hover .work-arrow{
+    transform:rotate(8deg) scale(1.07);
+  }
+  .work-body{
+    padding:.85rem .25rem .25rem;
+    display:flex;
+    flex:1;
+    flex-direction:column;
+  }
+  .work-title-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:.65rem;
+    margin-bottom:.42rem;
+  }
+  .work-title{
+    font-size:1.08rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    color:var(--white);
+    margin:0;
+  }
+  .work-status-text{
+    font-size:.68rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--lime);
+    text-align:right;
+    max-width:42%;
+  }
+  .work-status-text--progress{color:var(--gold);}
+  .work-desc{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:3;
+    line-clamp:3;
+    overflow:hidden;
+    font-size:.82rem;
+    color:var(--muted);
+    margin:0 0 .7rem;
+    line-height:1.45;
+  }
+  .work-features{
+    display:none;
+  }
+  .work-features li{
+    font-size:0.88rem;
+    color:var(--hero-desc);
+    padding-left:1.15rem;
+    position:relative;
+  }
+  .work-features li::before{
+    content:"→";
+    position:absolute;
+    left:0;
+    color:var(--purple);
+    font-weight:700;
+  }
+  .work-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.35rem;
+    margin-top:auto;
+  }
+  .work-tag{
+    font-size:.68rem;
+    font-weight:500;
+    color:var(--fg);
+    border:1px solid var(--line-soft);
+    background:rgba(255,255,255,0.03);
+    border-radius:999px;
+    padding:.24rem .58rem;
+  }
+  .works__cta-wrap{
+    padding-top:0.5rem;
+    grid-column:1/-1;
+  }
+
+  /* ---------- Core Skills (Staggered 4-Card Double-Border Offset Frame) ---------- */
+  .services{
+    padding:clamp(4.5rem, 9vw, 8rem) 0;
+  }
+  .services__header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:1.5rem;
+    flex-wrap:wrap;
+    margin-bottom:clamp(3rem, 6vw, 4.75rem);
+  }
+  .services__sub{
+    font-size:1rem;
+    color:var(--muted);
+    max-width:23rem;
+    margin:0;
+  }
+  .services__grid{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:clamp(1.75rem, 2.5vw, 2.4rem);
+    align-items:start;
+    padding-bottom:2rem;
+  }
+  .service-card{
+    position:relative;
+  }
+  .service-card:nth-child(2n){
+    margin-top:clamp(3rem, 5vw, 4.75rem);
+  }
+  .service-card__outline{
+    position:absolute;
+    inset:-11px -11px 22px -11px;
+    border:1.5px solid var(--white);
+    border-radius:36px;
+    pointer-events:none;
+    z-index:0;
+    transition:transform 0.35s ease;
+  }
+  .service-card__fill{
+    position:relative;
+    z-index:1;
+    border-radius:28px;
+    padding:1.85rem 1.5rem 2.1rem;
+    color:var(--bg);
+    min-height:360px;
+    display:flex;
+    flex-direction:column;
+    transition:transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .service-card:hover .service-card__fill{
+    transform:translateY(-6px);
+  }
+  .service-card--lime .service-card__fill{background:var(--lime);}
+  .service-card--pink .service-card__fill{background:var(--pink);}
+  .service-card--gold .service-card__fill{background:var(--gold);}
+  .service-card--purple .service-card__fill{background:var(--purple);}
+
+  .service-card__icon{
+    width:52px;
+    height:44px;
+    margin-bottom:1.5rem;
+    color:var(--bg);
+  }
+  .service-card__title{
+    font-size:clamp(1.55rem, 2.1vw, 2.05rem);
+    font-weight:600;
+    line-height:1.1;
+    letter-spacing:-0.035em;
+    color:var(--bg);
+    margin:0 0 0.85rem;
+  }
+  .service-card__desc{
+    font-size:0.95rem;
+    line-height:1.4;
+    color:rgba(12,18,18,0.82);
+    margin:0 0 1.4rem;
+  }
+  .service-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.42rem;
+    margin-top:auto;
+  }
+  .service-chip{
+    font-size:0.8rem;
+    font-weight:600;
+    color:var(--bg);
+    background:rgba(12,18,18,0.1);
+    border:1px solid rgba(12,18,18,0.22);
+    border-radius:999px;
+    padding:0.32rem 0.7rem;
+  }
+
+  /* ---------- Education & Engineering Focus (Speech-Bubble Wireframe Cards) ---------- */
+  .highlights{
+    padding:clamp(4.5rem, 9vw, 8rem) 0;
+  }
+  .highlights__header{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:2rem;
+    flex-wrap:wrap;
+    margin-bottom:clamp(2.75rem, 5vw, 4rem);
+  }
+  .highlights__badge{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:0.5rem;
+  }
+  .avatar-stack{
+    display:flex;
+    align-items:center;
+  }
+  .avatar-stack__dot{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:2px solid var(--white);
+    margin-left:-10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.75rem;
+    font-weight:700;
+    background:var(--surface);
+    color:var(--white);
+  }
+  .avatar-stack__dot:first-child{margin-left:0; background:var(--purple);}
+  .avatar-stack__dot:nth-child(2){background:var(--pink); color:var(--bg);}
+  .avatar-stack__dot:nth-child(3){background:var(--gold); color:var(--bg);}
+  .avatar-stack__dot:last-child{background:var(--lime); color:var(--bg);}
+  .highlights__meta{
+    font-size:0.9rem;
+    color:var(--muted);
+    margin:0;
+  }
+
+  .bubble-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:clamp(1.5rem, 2.5vw, 2.2rem);
+  }
+  .bubble-card{
+    position:relative;
+    border:1.5px solid var(--white);
+    border-radius:30px;
+    padding:2rem 1.85rem 2.2rem;
+    background:rgba(12,18,18,0.65);
+    display:flex;
+    flex-direction:column;
+    min-height:290px;
+  }
+  .bubble-card::before{
+    content:"";
+    position:absolute;
+    left:2.4rem;
+    bottom:-21px;
+    width:26px;
+    height:22px;
+    background:var(--bg);
+    border-left:1.5px solid var(--white);
+    border-bottom:1.5px solid var(--white);
+    transform:skewX(-28deg);
+  }
+  .bubble-card__top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    margin-bottom:1.35rem;
+  }
+  .bubble-stars{
+    display:flex;
+    gap:0.25rem;
+    color:var(--gold);
+    font-size:0.95rem;
+  }
+  .bubble-pill{
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--white);
+  }
+  .bubble-quote{
+    font-size:1.1rem;
+    line-height:1.5;
+    color:var(--muted);
+    margin:0 0 2rem;
+  }
+  .bubble-footer{
+    margin-top:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+  }
+  .bubble-author{
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+  }
+  .bubble-avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1.5px solid var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:0.85rem;
+    color:var(--bg);
+    flex-shrink:0;
+  }
+  .bubble-name{
+    font-size:1rem;
+    font-weight:600;
+    color:var(--white);
+    margin:0;
+  }
+  .bubble-role{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin:0;
+  }
+  .bubble-mark{
+    font-size:3rem;
+    line-height:0.7;
+    font-weight:800;
+    color:rgba(255,255,255,0.22);
+    user-select:none;
+  }
+
+  /* ---------- Giant CTA ("Let's Work Together" with Overlapping Circular Portrait) ---------- */
+  .cta{
+    min-height:86svh;
+    padding:clamp(5rem, 10vw, 8rem) 0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .cta__eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    font-size:1.15rem;
+    color:var(--muted);
+    margin:0 0 1.4rem;
+  }
+  .cta__eyebrow svg{width:22px; height:22px;}
+  .cta__stack{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:2.8rem;
+  }
+  .cta__headline{
+    font-size:clamp(3.35rem, 10.2vw, 9.1rem);
+    font-weight:600;
+    line-height:0.86;
+    letter-spacing:-0.06em;
+    color:var(--white);
+    margin:0;
+  }
+  .cta__line-1{position:relative; z-index:1;}
+  .cta__line-2{position:relative; z-index:3;}
+  .cta__portrait{
+    position:relative;
+    z-index:2;
+    width:clamp(108px, 13vw, 172px);
+    aspect-ratio:1/1;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid var(--white);
+    margin:-1.9rem 0 -2.4rem;
+    background:var(--purple);
+    box-shadow:0 16px 40px rgba(0,0,0,0.5);
+  }
+  .cta__portrait img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:scale(1.24);
+  }
+  .cta__actions{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:1rem;
+  }
+  .pill-outline{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    border:1.5px solid var(--white);
+    color:var(--white);
+    border-radius:999px;
+    font-size:0.9rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:1.3rem 2.2rem;
+    transition:border-color 0.25s ease, color 0.25s ease, transform 0.3s ease;
+  }
+  .pill-outline:hover{
+    border-color:var(--lime);
+    color:var(--lime);
+    transform:rotate(3deg);
+  }
+
+  /* ---------- Rounded-Outline Footer ---------- */
+  .site-footer{
+    padding:2rem 0 clamp(2rem, 4vw, 3.5rem);
+  }
+  .site-footer__card{
+    border:1.5px solid var(--white);
+    border-radius:clamp(2.25rem, 4vw, 4.25rem);
+    padding:clamp(2.2rem, 4.5vw, 3.75rem) clamp(1.75rem, 4.5vw, 4rem) 1.85rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:2.5rem;
+    background:rgba(12,18,18,0.75);
+  }
+  .site-footer__main{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:2.5rem;
+    flex-wrap:wrap;
+  }
+  .site-footer__info{
+    max-width:25rem;
+  }
+  .site-footer__brand{
+    font-size:1.75rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    color:var(--white);
+    margin-bottom:1rem;
+  }
+  .site-footer__tagline{
+    font-size:1.15rem;
+    line-height:1.45;
+    color:var(--muted);
+    margin:0 0 1.35rem;
+  }
+  .site-footer__email{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    font-size:1.1rem;
+    color:var(--white);
+    margin-bottom:1.5rem;
+  }
+  .site-footer__email svg{width:18px; height:18px; flex-shrink:0;}
+
+  .site-footer__pages-label{
+    font-size:0.95rem;
+    color:var(--muted);
+    margin:0 0 0.85rem;
+  }
+  .site-footer__pages{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    gap:0.45rem;
+    font-size:1rem;
+    color:var(--white);
+  }
+
+  .site-footer__bottom{
+    border-top:1px solid var(--line-soft);
+    padding-top:1.4rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+    font-size:0.9rem;
+    color:var(--muted);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1080px){
+    .services__grid{grid-template-columns:repeat(2, minmax(0, 1fr));}
+    .service-card:nth-child(2n){margin-top:2.5rem;}
+    .bubble-grid{grid-template-columns:minmax(0, 1fr);}
+    .bubble-card::before{display:none;}
+  }
+  @media (max-width:920px){
+    .site-header__nav{display:none;}
+    .site-header__hero{grid-template-columns:minmax(0, 1fr); gap:3.5rem;}
+    .site-header__stage{margin-right:0; max-width:24rem; width:100%;}
+    .about__grid{grid-template-columns:minmax(0, 1fr); gap:1.5rem;}
+    .about__content{justify-self:start; width:100%;}
+    .works__grid{grid-template-columns:minmax(0, 1fr); gap:3rem;}
+    .works__list{justify-self:start; max-width:none; grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:640px){
+    .site-header__bar{padding-top:1.1rem; padding-bottom:1.1rem;}
+    .site-header__brand{font-size:1.35rem;}
+    .site-header__bar .pill-cta{padding:0.78rem 1.15rem; font-size:0.76rem; letter-spacing:0.05em;}
+    .site-header__location{font-size:0.86rem; flex-wrap:wrap;}
+    .site-header__stage{max-width:19rem; margin:0 auto;}
+    .browser-frame{inset:0 4% 6% 0; border-radius:28px; padding:0.9rem;}
+    .browser-stage-canvas{transform:translate(4%, 6%); border-radius:20px;}
+    .stage-tag--lime{left:0; bottom:15%; font-size:1.05rem; padding:0.5rem 0.95rem;}
+    .stage-tag--pink{right:0; top:14%; font-size:1.05rem; padding:0.5rem 0.95rem;}
+    .stage-star{width:76px; height:76px; right:0;}
+    .services__grid{grid-template-columns:minmax(0, 1fr);}
+    .service-card:nth-child(2n){margin-top:0;}
+    .service-card__outline{inset:-8px -6px 18px -6px;}
+    .cta__portrait{margin:-0.9rem 0 -1.1rem;}
+    .site-footer__main{flex-direction:column; align-items:flex-start;}
+    .works__list{grid-template-columns:minmax(0,1fr);}
+    .work-visual{height:clamp(170px,52vw,220px);}
+    .work-title{font-size:1.12rem;}
   }
 </style>
 </head>
 <body>
-<div class="glow"></div>
+<div class="page-bg" aria-hidden="true"></div>
 
-<nav>
-  <div class="wrap nav-row">
-    <div class="logo">KA<span>.</span></div>
-    <div class="nav-links">
+<header class="site-header container">
+  <div class="site-header__bar">
+    <a href="#" class="site-header__brand swap-link" aria-label="Kashan Alyas home">
+      <span class="swap-track">
+        <span>Kashan©</span>
+        <span aria-hidden="true">Kashan©</span>
+      </span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary navigation">
       <a href="#about">About</a>
+      <a href="#works">Works</a>
       <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a class="nav-cta" href="mailto:kashanalyas99@gmail.com">Say hello</a>
-  </div>
-</nav>
+    </nav>
 
-<header class="hero wrap">
-  <div>
-    <p class="eyebrow">Available for opportunities</p>
-    <h1>Kashan Alyas —<br><span class="grad-text">AI/ML Engineer</span></h1>
-    <p class="lede">BS Artificial Intelligence student building machine learning systems end to end — from raw data to deployed models.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#projects">View projects</a>
-      <a class="btn btn-ghost" href="mailto:kashanalyas99@gmail.com">Get in touch</a>
-    </div>
+    <a class="pill-cta" href="mailto:kashanalyas99@gmail.com">Get in touch</a>
   </div>
-  <div class="photo-wrap">
-    <div class="photo-ring"></div>
-    <div class="photo-frame">
-      <img src="profile.jpg" alt="Portrait of Kashan Alyas">
+
+  <div class="site-header__hero">
+    <div class="site-header__copy">
+      <p class="site-header__location">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        BS Artificial Intelligence · Available for opportunities
+      </p>
+      <h1 class="site-header__title">
+        Hi, I'm Kashan :),<br>
+        Full-stack <span class="purple">AI Engineer</span>
+      </h1>
+      <p class="site-header__desc">
+        I build machine learning systems end to end — from raw data and computer vision pipelines to conversational voice AI agents.
+      </p>
+
+      <div class="social-row">
+        <a class="social-circle" href="mailto:kashanalyas99@gmail.com" aria-label="Email Kashan Alyas">
+          <span class="social-circle__track">
+            <span class="social-circle__slot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+            <span class="social-circle__slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-circle" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="GitHub">
+          <span class="social-circle__track">
+            <span class="social-circle__slot">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.61-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.67.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.29 9.29 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            </span>
+            <span class="social-circle__slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.61-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.67.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.29 9.29 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-circle" href="https://www.linkedin.com/in/kashan-alyas-2b6528316" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <span class="social-circle__track">
+            <span class="social-circle__slot">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
+            </span>
+            <span class="social-circle__slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
+            </span>
+          </span>
+        </a>
+
+        <a class="social-circle" href="https://wa.me/923475534262" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <span class="social-circle__track">
+            <span class="social-circle__slot">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.9 9.9 0 0 0 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+            </span>
+            <span class="social-circle__slot" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.9 9.9 0 0 0 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+            </span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="site-header__stage" aria-label="Profile showcase">
+      <div class="browser-frame">
+        <div class="browser-frame__bar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-controls"><span>_</span><span>□</span><span>×</span></div>
+        </div>
+        <div class="browser-stage-canvas">
+          <svg class="stage-squiggle" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <path d="M38 220 C85 95, 130 95, 118 225 C106 340, 175 315, 208 165 C238 40, 290 65, 265 215 C245 335, 318 300, 362 150" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+          </svg>
+          <div class="stage-portrait">
+            <img src="profile.jpg" alt="Portrait of Kashan Alyas">
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-tag stage-tag--pink" aria-hidden="true">ML/</div>
+      <div class="stage-tag stage-tag--lime" aria-hidden="true">/AI</div>
+      <svg class="stage-star" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M60 4 L69 34 L94 14 L82 43 L114 40 L87 58 L114 78 L82 77 L94 106 L69 86 L60 116 L51 86 L26 106 L38 77 L6 78 L33 58 L6 40 L38 43 L26 14 L51 34 Z" fill="#eaba2b"/>
+      </svg>
     </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap about">
-    <div class="section-head">
-      <p class="section-tag">About</p>
-      <h2>Who I am</h2>
-    </div>
-    <p>I'm an AI/ML engineer and undergraduate student focused on practical machine learning — getting models out of a notebook and into something people can actually use. I work across the full pipeline: collecting and cleaning data, training and evaluating models, and deploying them behind a usable interface or API.</p>
-    <p>My work spans a few different corners of AI — computer vision (face recognition, image classification), classical ML for predictive systems, and more recently, conversational and voice-based agents built on top of LLMs. I like projects that solve a real, specific problem rather than staying a notebook experiment.</p>
-    <p>Outside coursework, I read papers, rebuild them from scratch to understand the internals, and contribute to small open-source tools. I'm always looking for the next problem worth automating.</p>
-    <ul class="focus-list">
-      <li>Supervised &amp; deep learning</li>
-      <li>Computer vision &amp; face recognition</li>
-      <li>NLP, LLMs &amp; voice agents</li>
-      <li>Model deployment &amp; APIs</li>
-    </ul>
-  </div>
-</section>
+<main>
+  <section id="about" class="about container">
+    <div class="about__grid">
+      <div class="section-eyebrow">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11.5" stroke="#7772ff" stroke-width="2"/>
+          <circle cx="10.2" cy="11.2" r="1.4" fill="#7772ff"/>
+          <circle cx="17.8" cy="11.2" r="1.4" fill="#7772ff"/>
+          <path d="M9.5 16.5c1.3 2.1 3.1 3 4.5 3s3.2-.9 4.5-3" stroke="#7772ff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>About Me</span>
+      </div>
 
-<section id="stats">
-  <div class="wrap">
-    <div class="stats-grid">
-      <div class="stat">
-        <p class="stat-num">4+</p>
-        <p class="stat-label">ML projects built end-to-end</p>
-      </div>
-      <div class="stat">
-        <p class="stat-num">3</p>
-        <p class="stat-label">domains — CV, predictive ML, voice AI</p>
-      </div>
-      <div class="stat">
-        <p class="stat-num">10+</p>
-        <p class="stat-label">tools &amp; frameworks in daily use</p>
-      </div>
-      <div class="stat">
-        <p class="stat-num">BS AI</p>
-        <p class="stat-label">currently in progress</p>
-      </div>
-    </div>
-  </div>
-</section>
+      <div class="about__content">
+        <p class="about__headline">
+          I'm an Full-stack AI Engineer
+          <span class="inline-doodle" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <path d="M22 20c0-3-2.5-5-5-5-3.5 0-6 3-6 6.5C11 26.5 15 30 20.5 30 27 30 31 25 31 18.5 31 10.5 24.5 5 16.5 5 9.5 5 4.5 10.5 4.5 18" stroke="#ffa59c" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          focused on getting models out of notebooks
+          <span class="inline-doodle" aria-hidden="true">
+            <svg width="44" height="32" viewBox="0 0 50 36" fill="none">
+              <path d="M4 16c4 10 14 14 21 8 6-5 3-13-3-11-5 2-3 11 6 12 7 1 13-4 17-14" stroke="#eaba2b" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M39 13l6-4 2 7" stroke="#eaba2b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          and into real, usable products across computer vision, predictive ML, and voice AI
+          <span class="inline-doodle" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 38 38" fill="none">
+              <path d="M19 3l4.6 10.6 11.4 1.2-8.5 7.7 2.3 11.3L19 28l-9.8 5.8 2.3-11.3L3 14.8l11.4-1.2L19 3z" stroke="#d4f06d" stroke-width="2.8" stroke-linejoin="round"/>
+            </svg>
+          </span>.
+        </p>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="section-tag">Skills</p>
-      <h2>What I work with</h2>
-    </div>
-    <div class="skill-groups">
-      <div class="skill-group">
-        <h3>Languages &amp; core</h3>
-        <div class="chip-row">
-          <span class="chip">Python</span>
-          <span class="chip">SQL</span>
-          <span class="chip">C++</span>
-          <span class="chip">NumPy</span>
-          <span class="chip">Pandas</span>
-          <span class="chip">Matplotlib / Seaborn</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>ML / DL</h3>
-        <div class="chip-row">
-          <span class="chip">scikit-learn</span>
-          <span class="chip">PyTorch</span>
-          <span class="chip">TensorFlow</span>
-          <span class="chip">Keras</span>
-          <span class="chip">Hugging Face</span>
-          <span class="chip">OpenCV</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>NLP &amp; voice / LLM</h3>
-        <div class="chip-row">
-          <span class="chip">LangChain</span>
-          <span class="chip">OpenAI API</span>
-          <span class="chip">Whisper (STT)</span>
-          <span class="chip">Text-to-Speech APIs</span>
-          <span class="chip">NLTK / spaCy</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Tools &amp; workflow</h3>
-        <div class="chip-row">
-          <span class="chip">Git / GitHub</span>
-          <span class="chip">Jupyter</span>
-          <span class="chip">Docker</span>
-          <span class="chip">Flask</span>
-          <span class="chip">FastAPI</span>
-          <span class="chip">Streamlit</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h3>Data &amp; deployment</h3>
-        <div class="chip-row">
-          <span class="chip">MySQL</span>
-          <span class="chip">MongoDB</span>
-          <span class="chip">Selenium</span>
-          <span class="chip">REST APIs</span>
-          <span class="chip">Postman</span>
-          <span class="chip">Linux / Bash</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        <p class="about__sub">
+          I work across the full pipeline: collecting and cleaning data, training and evaluating models, and deploying them behind usable APIs and interfaces. Outside coursework, I read ML papers, rebuild architectures from scratch to understand their internals, and build practical automation tools.
+        </p>
 
-<section id="projects">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="section-tag">Projects</p>
-      <h2>Selected work</h2>
-    </div>
-    <div class="project-grid">
-      <div class="card">
-        <div class="card-head">
-          <h3 class="card-title">AI-Powered Lead Generation System</h3>
-          <span class="status shipped">shipped</span>
+        <div class="about__stats">
+          <div>
+            <p class="about__stat-value"><span class="purple">+</span>10</p>
+            <p class="about__stat-label">End-to-End Projects</p>
+          </div>
+          <div>
+            <p class="about__stat-value">3<span class="lime">×</span></p>
+            <p class="about__stat-label">AI Domains (CV, ML, Voice)</p>
+          </div>
+          <div>
+            <p class="about__stat-value"><span class="pink">+</span>10</p>
+            <p class="about__stat-label">Tools &amp; Frameworks</p>
+          </div>
         </div>
-        <p>An automated pipeline that finds, enriches, and scores potential leads instead of relying on manual prospecting. It pulls in raw contact and company data, cleans it, and ranks leads by likelihood to convert.</p>
-        <ul class="feature-list">
-          <li>Automated data collection &amp; enrichment from multiple sources</li>
-          <li>ML-based lead scoring to prioritize high-value prospects</li>
-          <li>Exportable, ready-to-use lead lists for outreach</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">Selenium</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">Pandas</span>
+
+        <a class="pill-cta" href="#works">Explore selected works</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="works container">
+    <div class="works__grid">
+      <div class="works__header">
+        <h2 class="display-h2">Selected<br><span class="purple">Works</span></h2>
+        <p class="works__years">(2024/26<span class="lime">©</span>)</p>
+        <div class="focus-pills">
+          <span class="focus-pill">Supervised &amp; deep learning</span>
+          <span class="focus-pill">Computer vision &amp; face recognition</span>
+          <span class="focus-pill">NLP, LLMs &amp; voice agents</span>
+          <span class="focus-pill">Model deployment &amp; APIs</span>
+          <span class="focus-pill">RAG &amp; multi-agent systems</span>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <h3 class="card-title">Smart Attendance System</h3>
-          <span class="status shipped">shipped</span>
-        </div>
-        <p>A face-recognition based attendance system that replaces manual roll calls. It detects and identifies faces from a live camera feed and logs attendance automatically in real time.</p>
-        <ul class="feature-list">
-          <li>Real-time face detection &amp; recognition pipeline</li>
-          <li>Automatic attendance logging with timestamps</li>
-          <li>Simple dashboard to review and export records</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">OpenCV</span>
-          <span class="tag">Deep Learning</span>
-          <span class="tag">MySQL</span>
-        </div>
-      </div>
+      <div class="works__list">        <!-- Project 1 -->
+        <article class="work-card">
+          <div class="work-folder-tab"><span></span><span></span><span></span></div>
+          <div class="work-frame">
+            <div class="work-visual">
+              <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+                <rect width="640" height="380" fill="#10131a"/>
+                <circle cx="510" cy="80" r="150" fill="#7772ff" opacity="0.22"/>
+                <circle cx="120" cy="300" r="130" fill="#d4f06d" opacity="0.12"/>
+                <rect x="70" y="58" width="500" height="264" rx="18" fill="#151e22" stroke="rgba(255,255,255,0.16)"/>
+                <rect x="92" y="82" width="456" height="38" rx="10" fill="rgba(119,114,255,0.18)" stroke="#7772ff"/>
+                <circle cx="112" cy="101" r="7" fill="#d4f06d"/>
+                <rect x="128" y="96" width="170" height="10" rx="5" fill="rgba(255,255,255,0.32)"/>
+                <rect x="92" y="138" width="210" height="160" rx="12" fill="#10171a" stroke="rgba(255,255,255,0.14)"/>
+                <rect x="112" y="158" width="110" height="12" rx="6" fill="#d4f06d"/>
+                <rect x="112" y="184" width="165" height="8" rx="4" fill="rgba(255,255,255,0.22)"/>
+                <rect x="112" y="204" width="145" height="8" rx="4" fill="rgba(255,255,255,0.16)"/>
+                <rect x="112" y="224" width="170" height="8" rx="4" fill="rgba(255,255,255,0.16)"/>
+                <rect x="320" y="138" width="228" height="160" rx="12" fill="#10171a" stroke="rgba(255,255,255,0.14)"/>
+                <circle cx="346" cy="166" r="8" fill="#7772ff"/>
+                <circle cx="346" cy="206" r="8" fill="#ffa59c"/>
+                <circle cx="346" cy="246" r="8" fill="#d4f06d"/>
+                <rect x="370" y="160" width="142" height="12" rx="6" fill="rgba(255,255,255,0.24)"/>
+                <rect x="370" y="200" width="142" height="12" rx="6" fill="rgba(255,255,255,0.24)"/>
+                <rect x="370" y="240" width="142" height="12" rx="6" fill="rgba(255,255,255,0.24)"/>
+              </svg>
+              <span class="work-badge">AI Student Productivity Platform</span>
+              <a class="work-arrow" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="View NextMind on GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3 class="work-title">NextMind</h3>
+                <span class="work-status-text work-status-text--progress">IN PROGRESS</span>
+              </div>
+              <p class="work-desc">Originally developed as UniAssist / University RAG Bot, NextMind is an AI-powered student productivity platform with RAG document retrieval and nine tools for studying, research, planning and coding.</p>
+              <ul class="work-features">
+                <li>React and Vite web app plus an Expo mobile app for Android and iOS</li>
+                <li>FastAPI and Python backend with ChromaDB, Sentence Transformers and PDF/OCR indexing</li>
+                <li>AI Chat, Smart Notes, Quiz Builder, Exam Prep, Assignment and Research Studios, Study Planner, Presentation Builder and Code Assistant · 70 tests and 6 subtests passing</li>
+              </ul>
+              <div class="work-tags">
+                <span class="work-tag">React</span>
+                <span class="work-tag">FastAPI</span>
+                <span class="work-tag">ChromaDB</span>
+                <span class="work-tag">Groq</span>
+                <span class="work-tag">Gemini</span>
+                <span class="work-tag">Expo</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <div class="card">
-        <div class="card-head">
-          <h3 class="card-title">Disease Prediction System</h3>
-          <span class="status shipped">shipped</span>
-        </div>
-        <p>A machine learning model that predicts the likelihood of a disease from patient health data, aimed at supporting early screening rather than replacing diagnosis.</p>
-        <ul class="feature-list">
-          <li>Trained and compared multiple classification models</li>
-          <li>Feature analysis to identify key health risk factors</li>
-          <li>Simple interface for entering symptoms/values and getting a prediction</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">scikit-learn</span>
-          <span class="tag">Pandas</span>
-          <span class="tag">Streamlit</span>
-        </div>
-      </div>
+        <!-- Project 2 -->
+        <article class="work-card">
+          <div class="work-folder-tab"><span></span><span></span><span></span></div>
+          <div class="work-frame">
+            <div class="work-visual">
+              <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+                <rect width="640" height="380" fill="#10131a"/>
+                <circle cx="320" cy="190" r="150" fill="#7772ff" opacity="0.24"/>
+                <g stroke-linecap="round" stroke-width="10">
+                  <line x1="130" y1="160" x2="130" y2="220" stroke="#7772ff"/>
+                  <line x1="166" y1="130" x2="166" y2="250" stroke="#d4f06d"/>
+                  <line x1="202" y1="95"  x2="202" y2="285" stroke="#ffa59c"/>
+                  <line x1="238" y1="135" x2="238" y2="245" stroke="#eaba2b"/>
+                  <line x1="274" y1="75"  x2="274" y2="305" stroke="#d4f06d"/>
+                  <line x1="310" y1="115" x2="310" y2="265" stroke="#ffffff"/>
+                  <line x1="346" y1="80"  x2="346" y2="300" stroke="#7772ff"/>
+                  <line x1="382" y1="130" x2="382" y2="250" stroke="#ffa59c"/>
+                  <line x1="418" y1="100" x2="418" y2="280" stroke="#d4f06d"/>
+                  <line x1="454" y1="145" x2="454" y2="235" stroke="#eaba2b"/>
+                  <line x1="490" y1="120" x2="490" y2="260" stroke="#7772ff"/>
+                  <line x1="526" y1="165" x2="526" y2="215" stroke="#ffffff"/>
+                </g>
+              </svg>
+              <span class="work-badge work-badge--progress">Voice LLM · In Progress</span>
+              <a class="work-arrow" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="View Voice AI Agents on GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3 class="work-title">Voice AI Agents</h3>
+                <span class="work-status-text">SHIPPED</span>
+              </div>
+              <p class="work-desc">Conversational voice agents that listen, understand intent, and respond naturally — engineered for automated calls, customer support, and voice-driven assistants.</p>
+              <ul class="work-features">
+                <li>Speech-to-text and text-to-speech pipeline</li>
+                <li>LLM-driven conversation logic with LangChain</li>
+                <li>Designed for real-time, low-latency interaction</li>
+              </ul>
+              <div class="work-tags">
+                <span class="work-tag">Python</span>
+                <span class="work-tag">LangChain</span>
+                <span class="work-tag">OpenAI API</span>
+                <span class="work-tag">Whisper</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <div class="card">
-        <div class="card-head">
-          <h3 class="card-title">Voice AI Agents</h3>
-          <span class="status progress">in progress</span>
-        </div>
-        <p>Conversational voice agents that can listen, understand intent, and respond naturally — built for tasks like automated calls, support, and voice-driven assistants.</p>
-        <ul class="feature-list">
-          <li>Speech-to-text and text-to-speech pipeline</li>
-          <li>LLM-driven conversation logic with LangChain</li>
-          <li>Designed for real-time, low-latency interaction</li>
-        </ul>
-        <div class="tag-row">
-          <span class="tag">Python</span>
-          <span class="tag">LangChain</span>
-          <span class="tag">OpenAI API</span>
-          <span class="tag">Whisper</span>
+        <!-- Project 3 -->
+        <article class="work-card">
+          <div class="work-folder-tab"><span></span><span></span><span></span></div>
+          <div class="work-frame">
+            <div class="work-visual">
+              <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+                <rect width="640" height="380" fill="#10171a"/>
+                <circle cx="510" cy="80" r="140" fill="#7772ff" opacity="0.22"/>
+                <circle cx="150" cy="310" r="120" fill="#d4f06d" opacity="0.12"/>
+                <rect x="44" y="68" width="240" height="244" rx="18" fill="#151e22" stroke="rgba(255,255,255,0.16)"/>
+                <rect x="66" y="96" width="110" height="14" rx="7" fill="#d4f06d"/>
+                <rect x="66" y="130" width="190" height="10" rx="5" fill="rgba(255,255,255,0.22)"/>
+                <rect x="66" y="152" width="160" height="10" rx="5" fill="rgba(255,255,255,0.14)"/>
+                <rect x="66" y="190" width="196" height="40" rx="10" fill="rgba(119,114,255,0.2)" stroke="#7772ff"/>
+                <rect x="66" y="246" width="196" height="40" rx="10" fill="rgba(212,240,109,0.14)" stroke="#d4f06d"/>
+                <path d="M320 260 L380 205 L435 225 L500 135 L575 105" stroke="#d4f06d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="380" cy="205" r="7" fill="#ffa59c"/>
+                <circle cx="435" cy="225" r="7" fill="#eaba2b"/>
+                <circle cx="500" cy="135" r="7" fill="#7772ff"/>
+                <circle cx="575" cy="105" r="9" fill="#d4f06d"/>
+              </svg>
+              <span class="work-badge">Lead Generation AI</span>
+              <a class="work-arrow" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="View AI-Powered Lead Generation System on GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3 class="work-title">AI-Powered Lead Generation System</h3>
+                <span class="work-status-text">Shipped</span>
+              </div>
+              <p class="work-desc">An automated pipeline that finds, enriches, and scores potential leads instead of relying on manual prospecting — cleaning raw contact data and ranking prospects by likelihood to convert.</p>
+              <ul class="work-features">
+                <li>Automated data collection &amp; enrichment from multiple sources</li>
+                <li>ML-based lead scoring to prioritize high-value prospects</li>
+                <li>Exportable, ready-to-use lead lists for outreach</li>
+              </ul>
+              <div class="work-tags">
+                <span class="work-tag">Python</span>
+                <span class="work-tag">Selenium</span>
+                <span class="work-tag">scikit-learn</span>
+                <span class="work-tag">Pandas</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="work-card">
+          <div class="work-folder-tab"><span></span><span></span><span></span></div>
+          <div class="work-frame">
+            <div class="work-visual">
+              <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+                <rect width="640" height="380" fill="#11161b"/>
+                <circle cx="320" cy="190" r="155" fill="#7772ff" opacity="0.18"/>
+                <rect x="190" y="62" width="260" height="256" rx="22" stroke="#d4f06d" stroke-width="2.5" stroke-dasharray="10 8"/>
+                <path d="M190 105V62h43M407 62h43v43M450 275v43h-43M233 318h-43v-43" stroke="#d4f06d" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="320" cy="154" r="44" stroke="#ffffff" stroke-width="3"/>
+                <path d="M250 274c12-40 42-62 70-62s58 22 70 62" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="290" cy="148" r="5" fill="#ffa59c"/>
+                <circle cx="350" cy="148" r="5" fill="#ffa59c"/>
+                <path d="M298 175c7 7 15 10 22 10s15-3 22-10" stroke="#eaba2b" stroke-width="3" stroke-linecap="round"/>
+                <rect x="478" y="90" width="118" height="38" rx="19" fill="rgba(119,114,255,0.28)" stroke="#7772ff"/>
+                <rect x="498" y="105" width="78" height="8" rx="4" fill="#d4f06d"/>
+              </svg>
+              <span class="work-badge">Computer Vision</span>
+              <a class="work-arrow" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="View Smart Attendance System on GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3 class="work-title">Smart Attendance System</h3>
+                <span class="work-status-text">Shipped</span>
+              </div>
+              <p class="work-desc">A face-recognition attendance system replacing manual roll calls by detecting and identifying faces from a live camera feed and logging timestamped records automatically.</p>
+              <ul class="work-features">
+                <li>Real-time face detection &amp; recognition pipeline</li>
+                <li>Automatic attendance logging with timestamps</li>
+                <li>Simple dashboard to review and export records</li>
+              </ul>
+              <div class="work-tags">
+                <span class="work-tag">Python</span>
+                <span class="work-tag">OpenCV</span>
+                <span class="work-tag">Deep Learning</span>
+                <span class="work-tag">MySQL</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="work-card">
+          <div class="work-folder-tab"><span></span><span></span><span></span></div>
+          <div class="work-frame">
+            <div class="work-visual">
+              <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+                <rect width="640" height="380" fill="#121716"/>
+                <circle cx="140" cy="120" r="130" fill="#ffa59c" opacity="0.16"/>
+                <circle cx="520" cy="280" r="130" fill="#eaba2b" opacity="0.14"/>
+                <path d="M40 215 H170 L205 145 L245 275 L295 95 L340 250 L375 190 L415 215 H600" stroke="#ffa59c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="405" y="64" width="185" height="106" rx="18" fill="#171f1e" stroke="rgba(255,255,255,0.2)"/>
+                <rect x="428" y="88" width="90" height="12" rx="6" fill="#eaba2b"/>
+                <rect x="428" y="114" width="136" height="10" rx="5" fill="rgba(255,255,255,0.22)"/>
+                <rect x="428" y="136" width="108" height="10" rx="5" fill="#d4f06d"/>
+              </svg>
+              <span class="work-badge">Predictive ML</span>
+              <a class="work-arrow" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="View Disease Prediction System on GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3 class="work-title">Disease Prediction System</h3>
+                <span class="work-status-text">Shipped</span>
+              </div>
+              <p class="work-desc">A machine learning system predicting disease likelihood from patient health metrics to support early screening, paired with feature analysis and a clean symptom input UI.</p>
+              <ul class="work-features">
+                <li>Trained and compared multiple classification models</li>
+                <li>Feature analysis to identify key health risk factors</li>
+                <li>Simple interface for entering metrics and getting a prediction</li>
+              </ul>
+              <div class="work-tags">
+                <span class="work-tag">Python</span>
+                <span class="work-tag">scikit-learn</span>
+                <span class="work-tag">Pandas</span>
+                <span class="work-tag">Streamlit</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="work-card">
+          <div class="work-folder-tab"><span></span><span></span><span></span></div>
+          <div class="work-frame">
+            <div class="work-visual">
+              <svg viewBox="0 0 640 380" fill="none" aria-hidden="true">
+                <rect width="640" height="380" fill="#10131a"/>
+                <circle cx="320" cy="190" r="155" fill="#7772ff" opacity="0.18"/>
+                <circle cx="320" cy="190" r="58" fill="#d4f06d" opacity="0.18" stroke="#d4f06d" stroke-width="3"/>
+                <g fill="#151e22" stroke="rgba(255,255,255,0.22)" stroke-width="2">
+                  <rect x="76" y="92" width="150" height="68" rx="14"/>
+                  <rect x="414" y="92" width="150" height="68" rx="14"/>
+                  <rect x="76" y="220" width="150" height="68" rx="14"/>
+                  <rect x="414" y="220" width="150" height="68" rx="14"/>
+                </g>
+                <g stroke="#7772ff" stroke-width="5" stroke-linecap="round">
+                  <path d="M226 126h70l25 40"/>
+                  <path d="M414 126h-70l-24 40"/>
+                  <path d="M226 254h70l25-40"/>
+                  <path d="M414 254h-70l-24-40"/>
+                </g>
+                <g fill="#d4f06d">
+                  <circle cx="151" cy="126" r="8"/><circle cx="489" cy="126" r="8"/>
+                  <circle cx="151" cy="254" r="8"/><circle cx="489" cy="254" r="8"/>
+                </g>
+              </svg>
+              <span class="work-badge">Multi-Agent Research System</span>
+              <a class="work-arrow" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="View Dossier on GitHub">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
+            <div class="work-body">
+              <div class="work-title-row">
+                <h3 class="work-title">Dossier</h3>
+                <span class="work-status-text">Shipped · Dockerized</span>
+              </div>
+              <p class="work-desc">A multi-agent research system where AI agents plan report sections, search the web, write from discovered facts and verify drafts against their sources. The FastAPI app produces cited reports with source-quality labels and cached results.</p>
+              <ul class="work-features">
+                <li>Planning, research, writing and source-checking agents with cited reports</li>
+                <li>Source-quality labels, caching, tests and Docker deployment</li>
+                <li>Practiced LLM APIs, Pydantic structured outputs, prompt design, FastAPI, pytest and debugging</li>
+                <li>Next steps: run evaluations for accuracy numbers and port the workflow to LangGraph</li>
+              </ul>
+              <div class="work-tags">
+                <span class="work-tag">FastAPI</span>
+                <span class="work-tag">Python</span>
+                <span class="work-tag">Pydantic</span>
+                <span class="work-tag">LLM APIs</span>
+                <span class="work-tag">Docker</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        
+
+        <div class="works__cta-wrap">
+          <a class="pill-cta" href="https://github.com/kashan1alyas" target="_blank" rel="noopener">View all on GitHub</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="education">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="section-tag">Education</p>
-      <h2>Academic background</h2>
+  <section id="skills" class="services container">
+    <div class="services__header">
+      <h2 class="display-h2">Core <span class="purple">Skills</span></h2>
+      <p class="services__sub">Languages, frameworks, and deployment tooling I use to take ML ideas into production.</p>
     </div>
-    <div class="edu-card">
-      <div class="edu-top">
-        <h3 class="edu-title">BS Artificial Intelligence</h3>
-        <span class="status progress">in progress</span>
+
+    <div class="services__grid">
+      <div class="service-card service-card--lime">
+        <div class="service-card__outline" aria-hidden="true"></div>
+        <div class="service-card__fill">
+          <svg class="service-card__icon" viewBox="0 0 56 46" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="52" height="42" rx="8" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M2 13h52" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="9" cy="7.5" r="1.7" fill="currentColor"/>
+            <circle cx="15" cy="7.5" r="1.7" fill="currentColor"/>
+            <path d="M16 24l-5 4.5 5 4.5M28 24l5 4.5-5 4.5M24 22l-4 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="service-card__title">Languages &amp; Core</h3>
+          <p class="service-card__desc">Data manipulation, numerical computing, and clean analytical scripts.</p>
+          <div class="service-chips">
+            <span class="service-chip">Python</span>
+            <span class="service-chip">SQL</span>
+            <span class="service-chip">C++</span>
+            <span class="service-chip">NumPy</span>
+            <span class="service-chip">Pandas</span>
+            <span class="service-chip">Matplotlib / Seaborn</span>
+          </div>
+        </div>
       </div>
-      <p>Studying the foundations and applications of AI — machine learning, deep learning, data structures, and software engineering — while building real projects alongside coursework.</p>
-    </div>
-  </div>
-</section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-card">
-      <p class="section-tag" style="text-align:center;">Contact</p>
-      <h2>Let's build something</h2>
-      <p>Open to internships, collaborations, and interesting ML problems. Reach out any time.</p>
-      <div class="contact-links">
-        <a class="icon-link" href="mailto:kashanalyas99@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
-          kashanalyas99@gmail.com
+      <div class="service-card service-card--pink">
+        <div class="service-card__outline" aria-hidden="true"></div>
+        <div class="service-card__fill">
+          <svg class="service-card__icon" viewBox="0 0 56 46" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="52" height="42" rx="8" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="16" cy="23" r="5" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="40" cy="15" r="4" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="40" cy="31" r="4" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M21 21l15-5M21 25l15 5" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <h3 class="service-card__title">ML &amp; Vision</h3>
+          <p class="service-card__desc">Classical predictive modeling, deep neural networks, and computer vision.</p>
+          <div class="service-chips">
+            <span class="service-chip">scikit-learn</span>
+            <span class="service-chip">PyTorch</span>
+            <span class="service-chip">TensorFlow</span>
+            <span class="service-chip">Keras</span>
+            <span class="service-chip">Hugging Face</span>
+            <span class="service-chip">OpenCV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card service-card--gold">
+        <div class="service-card__outline" aria-hidden="true"></div>
+        <div class="service-card__fill">
+          <svg class="service-card__icon" viewBox="0 0 56 46" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="52" height="42" rx="8" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M13 23v-6M20 27V15M27 32V11M34 26V17M41 24v-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <h3 class="service-card__title">NLP &amp; Voice AI</h3>
+          <p class="service-card__desc">LLM orchestration, speech recognition, and conversational voice interfaces.</p>
+          <div class="service-chips">
+            <span class="service-chip">LangChain</span>
+            <span class="service-chip">OpenAI API</span>
+            <span class="service-chip">Whisper (STT)</span>
+            <span class="service-chip">Text-to-Speech APIs</span>
+            <span class="service-chip">NLTK / spaCy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card service-card--purple">
+        <div class="service-card__outline" aria-hidden="true"></div>
+        <div class="service-card__fill">
+          <svg class="service-card__icon" viewBox="0 0 56 46" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="52" height="42" rx="8" stroke="currentColor" stroke-width="2.2"/>
+            <rect x="10" y="12" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="30" y="12" width="16" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <rect x="10" y="26" width="36" height="9" rx="2.5" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <h3 class="service-card__title">APIs &amp; Deploy</h3>
+          <p class="service-card__desc">Databases, backend APIs, containerization, and interactive ML apps.</p>
+          <div class="service-chips">
+            <span class="service-chip">FastAPI</span>
+            <span class="service-chip">Flask</span>
+            <span class="service-chip">Streamlit</span>
+            <span class="service-chip">Docker</span>
+            <span class="service-chip">Git / GitHub</span>
+            <span class="service-chip">Jupyter</span>
+            <span class="service-chip">MySQL</span>
+            <span class="service-chip">MongoDB</span>
+            <span class="service-chip">Selenium</span>
+            <span class="service-chip">REST APIs</span>
+            <span class="service-chip">Postman</span>
+            <span class="service-chip">Linux / Bash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="highlights container">
+    <div class="highlights__header">
+      <h2 class="display-h2">Education &amp;<br><span class="purple">Engineering</span></h2>
+      <div class="highlights__badge">
+        <div class="avatar-stack" aria-hidden="true">
+          <span class="avatar-stack__dot">AI</span>
+          <span class="avatar-stack__dot">CV</span>
+          <span class="avatar-stack__dot">ML</span>
+          <span class="avatar-stack__dot">BS</span>
+        </div>
+        <p class="highlights__meta">BS Artificial Intelligence · In Progress</p>
+      </div>
+    </div>
+
+    <div class="bubble-grid">
+      <article class="bubble-card">
+        <div class="bubble-card__top">
+          <div class="bubble-stars" aria-hidden="true">★★★★★</div>
+          <span class="bubble-pill">Academic</span>
+        </div>
+        <p class="bubble-quote">“Studying the foundations and applications of AI — machine learning, deep learning, data structures, and software engineering — while building real projects alongside coursework.”</p>
+        <div class="bubble-footer">
+          <div class="bubble-author">
+            <span class="bubble-avatar" style="background:var(--purple); color:#fff;">BS</span>
+            <div>
+              <p class="bubble-name">BS Artificial Intelligence</p>
+              <p class="bubble-role">Degree in progress</p>
+            </div>
+          </div>
+          <span class="bubble-mark" aria-hidden="true">”</span>
+        </div>
+      </article>
+
+      <article class="bubble-card">
+        <div class="bubble-card__top">
+          <div class="bubble-stars" aria-hidden="true">★★★★★</div>
+          <span class="bubble-pill">Pipeline</span>
+        </div>
+        <p class="bubble-quote">“Focused on practical machine learning — collecting and cleaning raw data, training and evaluating models, and shipping them behind a usable FastAPI, Flask, or Streamlit interface.”</p>
+        <div class="bubble-footer">
+          <div class="bubble-author">
+            <span class="bubble-avatar" style="background:var(--lime);">ML</span>
+            <div>
+              <p class="bubble-name">End-to-End Delivery</p>
+              <p class="bubble-role">Data → Model → API</p>
+            </div>
+          </div>
+          <span class="bubble-mark" aria-hidden="true">”</span>
+        </div>
+      </article>
+
+      <article class="bubble-card">
+        <div class="bubble-card__top">
+          <div class="bubble-stars" aria-hidden="true">★★★★★</div>
+          <span class="bubble-pill">Research</span>
+        </div>
+        <p class="bubble-quote">“Outside coursework, I read ML papers, rebuild them from scratch to understand the internals, contribute to small open-source tools, and automate real-world workflows.”</p>
+        <div class="bubble-footer">
+          <div class="bubble-author">
+            <span class="bubble-avatar" style="background:var(--pink);">AI</span>
+            <div>
+              <p class="bubble-name">Paper Rebuilds &amp; Voice AI</p>
+              <p class="bubble-role">Continuous learning</p>
+            </div>
+          </div>
+          <span class="bubble-mark" aria-hidden="true">”</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="cta container">
+    <p class="cta__eyebrow">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle cx="14" cy="14" r="11.5" stroke="#7772ff" stroke-width="2"/>
+        <circle cx="10.2" cy="11.2" r="1.4" fill="#7772ff"/>
+        <circle cx="17.8" cy="11.2" r="1.4" fill="#7772ff"/>
+        <path d="M9.5 16.5c1.3 2.1 3.1 3 4.5 3s3.2-.9 4.5-3" stroke="#7772ff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Open to internships, collaborations &amp; ML problems</span>
+    </p>
+
+    <div class="cta__stack">
+      <h2 class="cta__headline cta__line-1">Let’s <span class="purple">Work</span></h2>
+      <div class="cta__portrait">
+        <img src="profile.jpg" alt="Kashan Alyas">
+      </div>
+      <p class="cta__headline cta__line-2" aria-hidden="true">Together</p>
+    </div>
+
+    <div class="cta__actions">
+      <a class="pill-cta pill-cta--lg" href="mailto:kashanalyas99@gmail.com">Get in touch</a>
+      <a class="pill-outline" href="https://wa.me/923475534262" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer container">
+  <div class="site-footer__card">
+    <div class="site-footer__main">
+      <div class="site-footer__info">
+        <a href="#" class="site-footer__brand swap-link">
+          <span class="swap-track">
+            <span>Kashan©</span>
+            <span aria-hidden="true">Kashan©</span>
+          </span>
         </a>
-        <a class="icon-link" href="https://github.com/kashan1alyas" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.61-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.67.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.29 9.29 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
-          github.com/kashan1alyas
+        <p class="site-footer__tagline">
+          Building practical AI, computer vision, and voice systems from raw data to deployed products. ㋡
+        </p>
+        <a href="mailto:kashanalyas99@gmail.com" class="site-footer__email swap-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span class="swap-track">
+            <span>kashanalyas99@gmail.com</span>
+            <span aria-hidden="true">kashanalyas99@gmail.com</span>
+          </span>
         </a>
-        <a class="icon-link" href="https://www.linkedin.com/in/kashan-alyas-2b6528316" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
-          linkedin.com/in/kashan-alyas
-        </a>
-        <a class="icon-link" href="https://wa.me/923475534262" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.9 9.9 0 0 0 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
-          Chat on WhatsApp
-        </a>
+
+        <div class="social-row">
+          <a class="social-circle" href="mailto:kashanalyas99@gmail.com" aria-label="Email">
+            <span class="social-circle__track">
+              <span class="social-circle__slot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+              <span class="social-circle__slot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="social-circle" href="https://github.com/kashan1alyas" target="_blank" rel="noopener" aria-label="GitHub">
+            <span class="social-circle__track">
+              <span class="social-circle__slot">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.61-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.67.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.29 9.29 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+              </span>
+              <span class="social-circle__slot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.61-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.11 2.91.85.09-.67.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.29 9.29 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="social-circle" href="https://www.linkedin.com/in/kashan-alyas-2b6528316" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <span class="social-circle__track">
+              <span class="social-circle__slot">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
+              </span>
+              <span class="social-circle__slot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a class="social-circle" href="https://wa.me/923475534262" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <span class="social-circle__track">
+              <span class="social-circle__slot">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.9 9.9 0 0 0 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+              </span>
+              <span class="social-circle__slot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.9 9.9 0 0 0 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
+              </span>
+            </span>
+          </a>
+        </div>
       </div>
+
+      <div>
+        <p class="site-footer__pages-label">Sections</p>
+        <ul class="site-footer__pages">
+          <li><a href="#" class="swap-link"><span class="swap-track"><span>Home</span><span aria-hidden="true">Home</span></span></a></li>
+          <li><a href="#about" class="swap-link"><span class="swap-track"><span>About</span><span aria-hidden="true">About</span></span></a></li>
+          <li><a href="#works" class="swap-link"><span class="swap-track"><span>Works</span><span aria-hidden="true">Works</span></span></a></li>
+          <li><a href="#skills" class="swap-link"><span class="swap-track"><span>Skills</span><span aria-hidden="true">Skills</span></span></a></li>
+          <li><a href="#education" class="swap-link"><span class="swap-track"><span>Education</span><span aria-hidden="true">Education</span></span></a></li>
+        </ul>
+      </div>
+
+      <a class="pill-cta pill-cta--footer" href="https://wa.me/923475534262" target="_blank" rel="noopener">Let's talk</a>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>Kashan Alyas© — All Rights Reserved</span>
+      <span>Built and deployed with intent · 2026</span>
     </div>
   </div>
-</section>
-
-<a href="https://wa.me/923475534262" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.29-1.39a9.9 9.9 0 0 0 4.7 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm5.79 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.53.33.07.12.07.68-.17 1.36z"/></svg>
-  <span class="wa-text">Chat on WhatsApp</span>
-</a>
-
-<footer>Kashan Alyas — © 2026. Built and deployed with intent.</footer>
+</footer>
 
 </body>
 </html>
